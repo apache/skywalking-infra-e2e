@@ -16,7 +16,7 @@
 # under the License.
 #
 
-FROM golang:1.26 AS build
+FROM golang:1.27 AS build
 
 WORKDIR /e2e
 
@@ -27,7 +27,7 @@ RUN apt-get update && apt-get install -y build-essential && rm -rf /var/lib/apt/
 
 RUN CGO_ENABLED=1 make linux
 
-FROM golang:1.26 AS bin
+FROM golang:1.27 AS bin
 
 COPY --from=build /e2e/bin/linux/e2e /usr/local/bin/e2e
 
