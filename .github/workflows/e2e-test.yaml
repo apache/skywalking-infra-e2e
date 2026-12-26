@@ -57,6 +57,9 @@ jobs:
         with:
           e2e-file: ./test/e2e/e2e.yaml
 
+      - name: Run Compose E2E Test Without a Shell
+        run: make e2e-test-compose-no-shell
+
       - name: Install KinD
         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
         with:

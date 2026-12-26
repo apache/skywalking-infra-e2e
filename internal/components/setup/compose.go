@@ -273,9 +273,10 @@ func waitForPort(ctx context.Context, ctr *testcontainers.DockerContainer, port 
 		if exitCode == 0 {
 			break
 		}
-		if exitCode == 126 {
-			// /bin/sh not executable, skip internal check
-			logger.Log.Debugf("internal port check skipped: /bin/sh not executable in container")
+		if exitCode == 126 || exitCode == 127 {
+			// The container has no /bin/sh, such as a distroless image: 127 since Docker 28, 126 before.
+			// The check itself can't end with either, as it needs /bin/sh to run at all.
+			logger.Log.Debugf("internal port check skipped: no /bin/sh in container (exit code %d)", exitCode)
 			break
 		}
 		time.Sleep(waitInterval)

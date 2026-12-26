@@ -116,6 +116,12 @@ e2e-test: $(GOOS)
 	- make build
 	- ./bin/$(GOOS)/$(PROJECT) run -c ./test/e2e/e2e.yaml
 
+.PHONY: e2e-test-compose-no-shell
+# Run E2E test with Docker Compose to verify the setup with a container that has no shell
+e2e-test-compose-no-shell:
+	$(MAKE) $(GOOS)
+	./bin/$(GOOS)/$(PROJECT) run -c ./test/e2e/compose-no-shell/e2e.yaml
+
 .PHONY: e2e-test-kind
 # Run E2E test with KinD to verify import-images functionality
 e2e-test-kind:
