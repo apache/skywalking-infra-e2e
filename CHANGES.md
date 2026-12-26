@@ -12,6 +12,7 @@ Unreleased
 * Upgrade `github.com/klauspost/compress` to v1.20.2 for GO-2026-6865.
 * Upgrade `golang.org/x/crypto` to v0.59.0 for GO-2026-5932.
 * Fix `setup.kind.import-images` failing when Docker uses the containerd image store (the default from Docker 29, e.g. on `ubuntu-26.04` runners). Images are now saved for the kind nodes' platform, so a multi-platform image no longer fails with `ctr: content digest ... not found`, and the referrers saved beside an image, such as its attestations and their signatures, are removed from the archive's top-level index: a containerd 1.7 node (node images built by kind v0.20 to v0.26) otherwise imports each one as an image and fails with `ctr: mismatched image rootfs and manifest layers`. The archive is loaded with `kind load image-archive`; Docker with the classic image store keeps `kind load docker-image`.
+* Fix the setup in Compose mode waiting until its timeout for the port of a container without a shell, such as a distroless image, on Docker 28 or later. Docker 28 and later report the missing `/bin/sh` with the exit code 127 instead of 126, and only 126 skipped the check of the port inside the container.
 
 1.4.0
 ------------------

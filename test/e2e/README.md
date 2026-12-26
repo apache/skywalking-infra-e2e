@@ -28,6 +28,10 @@ You can perform testing locally. And when you submit a pull request (PR), GitHub
           |- expected.yaml
           |- verify.yaml (configuration file)
         |- expected.yaml
+    |- compose-no-shell (Compose setup with a container that has no shell)
+      |- docker-compose.yml
+      |- e2e.yaml (configuration file)
+      |- expected.yaml (expected result)
     |- kind (KinD import-images test)
       |- kind-cluster.yaml (KinD cluster configuration)
       |- e2e.yaml (E2E test configuration with import-images)
